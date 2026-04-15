@@ -14,6 +14,9 @@ public class CategorizadorDeProutos {
         var user = "Escova de dentes";
         var system = "Você é um categorizador de produtos e deve responder apenas o nome da categoria do produto informado";
         var chave = System.getenv("OPENAI_API_KEY");
+        if (chave == null || chave.isBlank()) {
+            throw new RuntimeException("A variavel de ambiente OPENAI_API_KEY nao esta definida!");
+        }
         var service = new OpenAiService(chave, Duration.ofSeconds(30));
 
         var completionRequest = ChatCompletionRequest

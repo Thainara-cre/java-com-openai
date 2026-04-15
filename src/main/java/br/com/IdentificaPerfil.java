@@ -35,6 +35,9 @@ public class IdentificaPerfil {
                 .build();
 
         var chave = System.getenv("OPENAI_API_KEY");
+        if (chave == null || chave.isBlank()) {
+            throw new RuntimeException("A variavel de ambiente OPENAI_API_KEY nao esta definida!");
+        }
         var service = new OpenAiService(chave, Duration.ofSeconds(30));
 
         System.out.println(
