@@ -31,7 +31,10 @@ public class AnaliseDeSentimentos {
 
     private static String enviarRequisicao(Path arquivo) throws InterruptedException {
         var chave = System.getenv("OPENAI_API_KEY");
-        var service = new OpenAiService("chave", Duration.ofSeconds(60));
+        if (chave == null || chave.isBlank()) {
+            throw new RuntimeException("A variavel de ambiente OPENAI_API_KEY nao esta definida!");
+        }
+        var service = new OpenAiService(chave, Duration.ofSeconds(60));
 
         var promptSistema = """
                 Você é um analisador de sentimentos de avaliações de produtos.
