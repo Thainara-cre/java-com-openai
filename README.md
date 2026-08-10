@@ -23,7 +23,7 @@ Projeto de estudo em Java para explorar integração com modelos da OpenAI e pro
 ```text
 src/main/java/br/com/
 ├── AnaliseDeSentimentos.java
-├── CategorizadorDeProutos.java
+├── CategorizadorDeProdutos.java
 ├── ContadorDeTokens.java
 ├── IdentificaPerfil.java
 └── TestaIntegracao.java

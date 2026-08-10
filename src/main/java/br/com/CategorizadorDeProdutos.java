@@ -8,8 +8,7 @@ import com.theokanning.openai.service.OpenAiService;
 import java.time.Duration;
 import java.util.Arrays;
 
-
-public class CategorizadorDeProutos {
+public class CategorizadorDeProdutos {
     public static void main(String[] args) {
         var user = "Escova de dentes";
         var system = "Você é um categorizador de produtos e deve responder apenas o nome da categoria do produto informado";
